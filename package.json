@@ -1,0 +1,34 @@
+{
+  "name": "japanese-flash-translator",
+  "version": "1.0.0",
+  "description": "Bôi đen văn bản tiếng Nhật, nhấn Alt+Q, xem bản dịch tiếng Việt ngay cạnh con trỏ chuột.",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "electron-icon-builder": "^2.0.1"
+  },
+  "build": {
+    "appId": "com.example.japaneseflashtranslator",
+    "productName": "Dịch Tiếng Nhật Nhanh",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "renderer.js",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icons/icon.ico"
+    }
+  }
+}

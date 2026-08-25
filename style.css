@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  user-select: none;
+}
+
+.popup {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #1f1f24; /* nền đặc, không dùng transparent/backdrop-filter -> luôn dễ nhìn */
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f2f2f4;
+
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+}
+
+.popup.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.popup.fading {
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition: opacity 0.18s ease-in, transform 0.18s ease-in;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #a8b4ff;
+  background: rgba(120, 130, 255, 0.15);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.section {
+  min-height: 0;
+}
+
+.label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 3px;
+}
+
+/* Cho phép xuống dòng và giãn theo nội dung, không còn cắt bớt */
+.original-text {
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.75);
+  white-space: normal;
+  word-break: break-word;
+}
+
+.translated-text {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 20px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 8px 0;
+}
+
+.translated-text.error {
+  color: #ff8a8a;
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #a8b4ff;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.loading-text {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

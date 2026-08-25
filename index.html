@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+<title>Dịch Tiếng Nhật Nhanh</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="popup" class="popup">
+    <div class="popup-header">
+      <span class="badge">JA → VI</span>
+      <button id="close-btn" class="close-btn" title="Đóng (Esc)">✕</button>
+    </div>
+
+    <div class="section">
+      <div class="label">Nguyên văn</div>
+      <div id="original-text" class="original-text"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="label">Bản dịch</div>
+      <div id="translated-text" class="translated-text">
+        <span class="spinner"></span>
+        <span class="loading-text">Đang dịch...</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
