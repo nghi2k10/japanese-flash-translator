@@ -126,24 +126,29 @@ function hidePopupWindow() {
 }
 
 async function translateJaToVi(text) {
-  const url =
-    'https://translate.googleapis.com/translate_a/single' +
-    '?client=gtx&sl=ja&tl=vi&dt=t&q=' +
-    encodeURIComponent(text);
+  const url = 'http://localhost:5000/translate';
 
-  const response = await net.fetch(url);
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      q: text,
+      source: 'ja',
+      target: 'vi',
+      format: 'text',
+    }),
+  });
 
   if (!response.ok) {
-    throw new Error(`Translate API trả về lỗi HTTP ${response.status}`);
+    throw new Error(`LibreTranslate API trả về lỗi HTTP ${response.status}`);
   }
+
   const data = await response.json();
 
-  const translated = (data[0] || [])
-    .map((segment) => segment[0])
-    .filter(Boolean)
-    .join('');
-
-  return translated || '(Không có kết quả dịch)';
+  // LibreTranslate trả về kết quả trong field translatedText
+  return data.translatedText || '(Không có kết quả dịch)';
 }
 
 function registerShortcut() {
